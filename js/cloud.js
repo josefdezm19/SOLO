@@ -181,6 +181,7 @@
     const x = PROGRESS.find((r) => r.program_id == p._id && r.athlete_id == m.aid);
     return x ? Object.keys(x.done || {}).length : 0;
   };
+  window.allDone = () => Object.values(PD).flatMap((x) => Object.values(x.done || {}));
   const _fin = window.fin;
   window.fin = function () {
     if (!PROFILE || PROFILE.role !== 'athlete') return _fin();
